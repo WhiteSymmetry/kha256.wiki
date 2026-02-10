@@ -6,12 +6,13 @@
 
 ![Python Version](https://img.shields.io/badge/python-3.8%2B-blue)
 ![License](https://img.shields.io/badge/license-AGPL--3.0-green)
-![Version](https://img.shields.io/badge/version-0.1.0-orange)
+![Version](https://img.shields.io/badge/version-0.1.2-orange)
 ![Status](https://img.shields.io/badge/status-production--ready-brightgreen)
 
 [![PyPI version](https://badge.fury.io/py/kha256.svg)](https://badge.fury.io/py/kha256/)
-[![License: MIT](https://img.shields.io/badge/License-AGPL-yellow.svg)](https://opensource.org/license/agpl-v3)
+[![License: AGPL](https://img.shields.io/badge/License-AGPL-yellow.svg)](https://opensource.org/license/agpl-v3)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.18089401.svg)](https://doi.org/10.5281/zenodo.18089401)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.18089401.svg)](https://doi.org/10.5281/zenodo.18156885)
 
 
 [![Anaconda-Server Badge](https://anaconda.org/bilgi/kha256/badges/version.svg)](https://anaconda.org/bilgi/kha256)
@@ -22,6 +23,7 @@
 [![Open Source](https://img.shields.io/badge/Open%20Source-Open%20Source-brightgreen.svg)](https://opensource.org/)
 [![Documentation Status](https://app.readthedocs.org/projects/kha256/badge/?0.1.0=main)](https://kha256.readthedocs.io/en/stable/)
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/11668/badge)](https://www.bestpractices.dev/projects/11668)
+[![](https://badges.frapsoft.com/os/v1/open-source.png?v=103)](https://github.com/WhiteSymmetry/kha256)
 
 [![Python CI](https://github.com/WhiteSymmetry/kha256/actions/workflows/python_ci.yml/badge.svg?branch=main)](https://github.com/WhiteSymmetry/kha256/actions/workflows/python_ci.yml)
 [![codecov](https://codecov.io/gh/WhiteSymmetry/kha256/graph/badge.svg?token=DFJ046KEDT)](https://codecov.io/gh/WhiteSymmetry/kha256)
@@ -36,6 +38,8 @@
 [![PyPI Downloads](https://static.pepy.tech/badge/kha256)](https://pepy.tech/projects/kha256)
 ![PyPI Downloads](https://img.shields.io/pypi/dm/kha256?logo=pypi&label=PyPi%20downloads)
 [![](https://data.jsdelivr.com/v1/package/gh/WhiteSymmetry/kha256/badge)](https://www.jsdelivr.com/package/gh/WhiteSymmetry/kha256)
+[![PyPI Downloads](https://static.pepy.tech/personalized-badge/kha256?period=total&units=INTERNATIONAL_SYSTEM&left_color=BLACK&right_color=GREEN&left_text=downloads)](https://pepy.tech/projects/kha256)
+[![Socket Badge](https://badge.socket.dev/pypi/package/kha256/0.1.2?artifact_id=tar-gz)](https://socket.dev/pypi/package/kha256)
 
 **Performanstan Fedakarlık Edilerek Güvenlik Maksimize Edilmiş Hash Algoritması**  
 **Hash Algorithm with Security Maximized at the Sacrifice of Performance**
@@ -95,13 +99,13 @@
 ## 📦 Kurulum
 
 ### Gereksinimler
-- Python 3.10 veya üzeri
-- NumPy 2.20.0+
+- Python 3.11 veya üzeri
+- NumPy 2.3.0+
 - KeçeciNumbers 0.8.4+
 
 ### Pip ile Kurulum
 ```bash
-pip install -U kececinumbers==0.8.4
+pip install -U kha256==0.8.4
 pip install -U numpy>=2.3.0
 ```
 
@@ -282,6 +286,9 @@ class FortifiedKhaHash256:
 ```
 
 #### `FortifiedConfig`
+# Her sürümde bu yapılanma değişmektedir ve sabit değildir.
+# The structure of this organization changes with each version and is not fixed.
+
 Konfigürasyon sınıfı.
 
 ```python
@@ -300,7 +307,7 @@ class FortifiedConfig:
     enable_post_quantum_mixing: bool = True
     double_hashing: bool = True
     triple_compression: bool = True
-    memory_hardening: bool = True
+    memory_hardening: bool = False # only memory-hard: "class TrueMemoryHardHasher"
     entropy_injection: bool = True
     time_varying_salt: bool = True
     context_sensitive_mixing: bool = True
@@ -409,7 +416,7 @@ almış olmalısınız. Almadıysanız, <http://www.gnu.org/licenses/> adresine 
 
 ### Install via Pip
 ```bash
-pip install kececinumbers==0.8.4
+pip install kha256==0.8.4
 pip install numpy>=1.20.0
 ```
 
@@ -686,6 +693,9 @@ along with this program. If not, see <http://www.gnu.org/licenses/>.
 ### APA
 
 ```
+Keçeci, M. (2025). KHA-256: A Next-Generation Cryptographic Hash Function Based on Keçeci Numbers and Mathematical Constants. Open Science Articles (OSAs), Zenodo. https://doi.org/10.5281/zenodo.18156885
+
+Keçeci, M. (2025). KHA-256. GitHub, PyPI, Anaconda, Zenodo. https://doi.org/10.5281/zenodo.18089401 & https://github.com/WhiteSymmetry/kha256 & https://pypi.org/project/kha256 & https://anaconda.org/bilgi/kha256
 
 Keçeci, M. (2025). Keçeci Hash Algorithm (Keçeci Hash Algoritması), KHA-256. https://github.com/WhiteSymmetry/kha256
 
@@ -727,3 +737,56 @@ KHA-256 v0.1.1
 - Kuantum sonrası dönem için hazırlık
 ```
 
+# Pixi:
+
+[![Pixi](https://img.shields.io/badge/Pixi-Pixi-brightgreen.svg)](https://prefix.dev/channels/bilgi)
+
+pixi init kha256
+
+cd kha256
+
+pixi workspace channel add https://repo.prefix.dev/bilgi --prepend
+
+✔ Added https://repo.prefix.dev/bilgi
+
+pixi add kha256
+
+✔ Added kha256
+
+pixi install
+
+pixi shell
+
+pixi run python -c "import kha256; print(kha256.__version__)"
+
+### Çıktı:
+
+pixi remove kha256
+
+conda install -c https://prefix.dev/bilgi kha256
+
+pixi run python -c "import kha256; print(kha256.__version__)"
+
+### Çıktı:
+
+pixi run pip list | grep kha256
+
+### kha256
+
+pixi run pip show kha256
+
+Name: kha256
+
+Version: 0.9.1
+
+Summary: KHA-256
+
+Home-page: https://github.com/WhiteSymmetry/kha256
+
+Author: Mehmet Keçeci
+
+Author-email: Mehmet Keçeci <...>
+
+License: GNU AFFERO GENERAL PUBLIC LICENSE
+
+Copyright (c) 2025-2026 Mehmet Keçeci
