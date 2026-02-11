@@ -137,9 +137,14 @@ print(f"Hash: {hash_result}")
 ### Şifre Hashleme
 ```python
 from kha256 import hash_password
+import os
+
+#  minimum 16 byte salt gereksinim
+salt = secrets.token_bytes(64)  # 64 byte
+print(salt)
 
 password = "GizliŞifre123!"
-hashed_password = hash_password(password)
+hashed_password = hash_password(password, salt)
 print(f"Hashlenmiş Şifre: {hashed_password[:80]}...")
 ```
 
@@ -168,9 +173,9 @@ from kha256 import FortifiedKhaHash256, FortifiedConfig
 config = FortifiedConfig(
     iterations=20,           # Daha fazla iterasyon
     shuffle_layers=16,       # Daha fazla karıştırma katmanı
-    salt_length=128,         # Daha uzun tuz
+    salt_length=64,         # Daha uzun tuz
     double_hashing=True,     # Çift hashleme aktif
-    enable_quantum_resistance=True  # Kuantum direnç
+    #enable_quantum_resistance=True  # Kuantum direnç
 )
 
 # Hasher oluştur
@@ -253,7 +258,7 @@ fast_config = FortifiedConfig(
     iterations=8,
     shuffle_layers=6,
     components_per_hash=12,
-    enable_quantum_resistance=False,
+    #enable_quantum_resistance=False,
     double_hashing=False
 )
 
@@ -262,7 +267,7 @@ secure_config = FortifiedConfig(
     iterations=24,
     shuffle_layers=20,
     components_per_hash=32,
-    enable_quantum_resistance=True,
+    #enable_quantum_resistance=True,
     double_hashing=True,
     triple_compression=True
 )
@@ -277,12 +282,12 @@ Ana hash sınıfı.
 
 ```python
 class FortifiedKhaHash256:
-    def __init__(self, config: Optional[FortifiedConfig] = None)
-    def hash(self, data: Union[str, bytes], salt: Optional[bytes] = None) -> str
-    def test_avalanche_effect(self, samples: int = 100) -> Dict[str, Any]
-    def test_collision_resistance(self, samples: int = 5000) -> Dict[str, Any]
-    def test_uniformity(self, samples: int = 5000) -> Dict[str, Any]
-    def get_stats(self) -> Dict[str, Any]
+    def __init__(self, config: Optional[FortifiedConfig] = None):
+    def hash(self, data: Union[str, bytes], salt: Optional[bytes] = None) -> str:
+    def test_avalanche_effect(self, samples: int = 100) -> Dict[str, Any]:
+    def test_collision_resistance(self, samples: int = 5000) -> Dict[str, Any]:
+    def test_uniformity(self, samples: int = 5000) -> Dict[str, Any]:
+    def get_stats(self) -> Dict[str, Any]:
 ```
 
 #### `FortifiedConfig`
@@ -292,6 +297,7 @@ class FortifiedKhaHash256:
 Konfigürasyon sınıfı.
 
 ```python
+# Buradaki değerler sabit olmayıp her sürümde değişmektedir
 @dataclass
 class FortifiedConfig:
     output_bits: int = 256
@@ -363,7 +369,7 @@ python -m kha256 --test
 
 ## 📄 Lisans
 
-Bu proje AGPL-3.0 lisansı altında lisanslanmıştır. Detaylar için [LICENSE](LICENSE) dosyasına bakın.
+Bu proje AGPL-3.0-or-later lisansı altında lisanslanmıştır. Detaylar için [LICENSE](LICENSE) dosyasına bakın.
 
 ```
 Copyright 2025 Mehmet Keçeci
@@ -640,6 +646,8 @@ run_comprehensive_test() -> FortifiedKhaHash256
 
 # Benchmark
 benchmark_hash(data_sizes: List[int] = [64, 256, 1024, 4096]) -> Dict[str, Any]
+
+[![memory-hard](https://github.com/WhiteSymmetry/kha256/blob/main/notebooks/kha256_demo.ipynb)](https://github.com/WhiteSymmetry/kha256/blob/main/notebooks/kha256_demo.ipynb)
 ```
 
 ### Development Environment Setup
@@ -693,6 +701,7 @@ along with this program. If not, see <http://www.gnu.org/licenses/>.
 ### APA
 
 ```
+
 Keçeci, M. (2025). KHA-256: A Next-Generation Cryptographic Hash Function Based on Keçeci Numbers and Mathematical Constants. Open Science Articles (OSAs), Zenodo. https://doi.org/10.5281/zenodo.18156885
 
 Keçeci, M. (2025). KHA-256. GitHub, PyPI, Anaconda, Zenodo. https://doi.org/10.5281/zenodo.18089401 & https://github.com/WhiteSymmetry/kha256 & https://pypi.org/project/kha256 & https://anaconda.org/bilgi/kha256
@@ -737,6 +746,8 @@ KHA-256 v0.1.1
 - Kuantum sonrası dönem için hazırlık
 ```
 
+
+```
 # Pixi:
 
 [![Pixi](https://img.shields.io/badge/Pixi-Pixi-brightgreen.svg)](https://prefix.dev/channels/bilgi)
@@ -745,9 +756,9 @@ pixi init kha256
 
 cd kha256
 
-pixi workspace channel add https://repo.prefix.dev/bilgi --prepend
+pixi workspace channel add https://prefix.dev/channels/bilgi --prepend
 
-✔ Added https://repo.prefix.dev/bilgi
+✔ Added https://prefix.dev/channels/bilgi
 
 pixi add kha256
 
@@ -763,7 +774,7 @@ pixi run python -c "import kha256; print(kha256.__version__)"
 
 pixi remove kha256
 
-conda install -c https://prefix.dev/bilgi kha256
+conda install -c https://prefix.dev/channels/bilgi kha256
 
 pixi run python -c "import kha256; print(kha256.__version__)"
 
@@ -790,3 +801,104 @@ Author-email: Mehmet Keçeci <...>
 License: GNU AFFERO GENERAL PUBLIC LICENSE
 
 Copyright (c) 2025-2026 Mehmet Keçeci
+
+```
+
+
+```
+
+# 🔐 Memory-Hard Hash Nedir? (What is Memory-Hard Hash?)
+
+
+## Hazırlayan: Mehmet Keçeci
+
+## 📚 Tanım (Definition)
+
+**Memory-hard hash fonksiyonları**, özellikle paralel donanım saldırılarına (GPU/ASIC) karşı koruma sağlamak için tasarlanmış kriptografik fonksiyonlardır. Bu fonksiyonların temel özelliği, hesaplama süresinin **büyük miktarda belleğe erişim gerektirmesi** ve bu belleğin paralel olarak azaltılamamasıdır.
+
+**Memory-hard hash functions** are cryptographic functions designed to provide protection against parallel hardware attacks (GPU/ASIC). Their key characteristic is that computation time **requires access to large amounts of memory**, and this memory cannot be reduced through parallelism.
+
+## 🎯 Neden Önemli? (Why is it Important?)
+
+### Saldırı Senaryoları (Attack Scenarios):
+- **GPU Saldırıları**: Bir GPU, saniyede milyarlarca hash hesaplayabilir
+- **ASIC Saldırıları**: Özel donanım, hash hesaplamayı 1000x hızlandırabilir
+- **Rainbow Table Saldırıları**: Önceden hesaplanmış hash tabloları
+
+### Koruma (Protection):
+Memory-hard hash'ler bu saldırıları ekonomik olarak **pratik olmayan** hale getirir çünkü:
+- Her hash için büyük bellek gerektirir (8MB+)
+- Bellek erişimi sıralıdır, paralelleştirilemez
+- Maliyet/yarar oranı saldırganın lehine değildir
+
+## 🏆 KHA-256'da Memory-Hard Kullanımı
+
+### ⚠️ ÖNEMLİ UYARI (IMPORTANT WARNING):
+KHA-256'da **sadece `TrueMemoryHardHasher` gerçek memory-hard'tır!** Diğer tüm hash'ler (FortifiedKhaHash256, OptimizedKhaHash256 vb.) **memory-hard DEĞİLDİR**.
+
+### ✅ Doğru Kullanım (Correct Usage):
+
+🎯 Kullanım Alanları (Use Cases)
+✅ Memory-Hard KULLANILMALI (Use Memory-Hard):
+
+    Parola Depolama (Password Storage)
+    Kriptografik Anahtar Türetme (Cryptographic Key Derivation)
+    Çok Kritik Kimlik Doğrulama (Critical Authentication)
+    Yüksek Değerli Veri Koruma (High-Value Data Protection)
+
+❌ Memory-Hard KULLANILMAMALI (Don't Use Memory-Hard):
+
+    Dosya Checksum/Doğrulama (File Checksum/Verification)
+    Session Token'ları (Session Tokens)
+    API İstek Doğrulama (API Request Validation)
+    Büyük Veri Akışları (Large Data Streams)
+
+📚 ÖĞRENİLENLER:
+   • Memory-hard hash'ler GPU/ASIC saldırılarına karşı korur
+   • KHA-256'da sadece TrueMemoryHardHasher kullanılmalı
+   • Güvenlik ve performans arasında denge vardır
+   • Doğru aracı doğru yerde kullanmak önemlidir
+
+🔗 Gerçek KHA-256 kullanımı:
+   from kha256 import TrueMemoryHardHasher
+   hasher = TrueMemoryHardHasher(memory_cost_kb=8192, time_cost=3)
+
+📈 Performans/Güvenlik Dengesi
+
+Önemli Not: Güvenlik ve performans arasında bir denge (trade-off) vardır. Bu şu anlama gelir:
+
+    Daha yüksek güvenlik → Daha yavaş performans
+    Daha hızlı performans → Daha düşük güvenlik
+
+Memory-hard hash'ler bu dengenin güvenlik tarafında yer alır.
+Gereksinim (Requirement) 	Önerilen Hasher (Recommended Hasher) 	Süre (Time) 	Bellek (Memory) 	Güvenlik Seviyesi
+Parola Depolama (Password Storage) 	TrueMemoryHardHasher 	580ms 	8MB 	🔴 YÜKSEK
+
+*Config ile memory-hard fakat gerçek memory-hard DEĞİL
+
+🎯 SON SÖZ (FINAL WORD)
+
+Memory-hard hash'ler GPU/ASIC saldırılarına karşı en iyi savunmadır. KHA-256'da bu korumayı elde etmek için yalnızca TrueMemoryHardHasher kullanın. Diğer tüm hash fonksiyonları performans için optimize edilmiştir ve memory-hard DEĞİLDİR.
+
+Unutmayın: Güvenlik ve performans arasında bir denge vardır.
+
+    Kritik veriler (parolalar, anahtarlar) için → Güvenliği tercih edin (TrueMemoryHardHasher)
+    Performans kritik uygulamalar (dosya doğrulama, API) için → Hızı tercih edin (Optimized/Hybrid hash'ler)
+
+Doğru aracı doğru yerde kullanmak, hem güvenli hem de verimli sistemler oluşturmanın anahtarıdır.
+
+Memory-hard hashes are the best defense against GPU/ASIC attacks. In KHA-256, to obtain this protection use only TrueMemoryHardHasher. All other hash functions are optimized for performance and are NOT memory-hard.
+
+Remember: There is a balance between security and performance.
+
+    For critical data (passwords, keys) → Choose security (TrueMemoryHardHasher)
+    For performance-critical applications (file verification, API) → Choose speed (Optimized/Hybrid hashes)
+
+Using the right tool in the right place is the key to building both secure and efficient systems.
+
+
+Örnek kullanım/sample usage:
+
+[![memory-hard](https://github.com/WhiteSymmetry/kha256/blob/main/notebooks/memory-hard.ipynb)](https://github.com/WhiteSymmetry/kha256/blob/main/notebooks/memory-hard.ipynb)
+
+```
