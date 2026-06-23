@@ -1,5 +1,9 @@
 # Keçeci Hash Algorithm (Keçeci Hash Algoritması), KHA-256
 
+---
+
+# KHA-256 <img src="docs/kha256.jpg" alt="logo" align="right" height="140"/>
+
 ## KEÇECİ HASH ALGORİTMASI (KHA-256) 🇹🇷/Eng
 
 <div align="center">
@@ -96,6 +100,12 @@
 - **Çakışma Testi** - Hash çakışmalarının önlenmesi
 - **Uniformluk Testi** - Bit dağılım analizi
 - **Performans Benchmark** - Hız ve verimlilik testleri
+
+---
+
+* 0.3.7. qKHA256: quantum random
+
+---
 
 ## 📦 Kurulum
 
@@ -715,9 +725,9 @@ Keçeci, M. (2025). Keçeci Hash Algorithm (Keçeci Hash Algoritması), KHA-256.
 
 Keçeci, M. (2025). Keçeci Hash Algorithm (Keçeci Hash Algoritması), KHA-256. Zenodo. https://doi.org/10.5281/zenodo.18089401
 
+```
 ---
 
-```
 KHA-256 v0.1.1
 ==========================================
 
