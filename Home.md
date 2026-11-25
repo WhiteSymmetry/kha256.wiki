@@ -2,7 +2,9 @@
 
 ---
 
-# KHA-256 <img src="https://github.com/WhiteSymmetry/kha256/blob/main/docs/kha256.jpg" alt="logo" align="right" height="140"/>
+# KHA-256 <img src="https://github.com/WhiteSymmetry/kha256/blob/main/docs/logo.png" alt="logo" align="right" height="140"/>
+
+---
 
 ## KEÇECİ HASH ALGORİTMASI (KHA-256) 🇹🇷/Eng
 
@@ -947,6 +949,8 @@ along with this program. If not, see <http://www.gnu.org/licenses/>.
 ### APA
 
 ```
+
+Keçeci, M. (2026). kha256: Keçeci Hash Algorithm (Keçeci Hash Algoritması), KHA-256 [Data set]. ResearchGate. https://doi.org/10.13140/RG.2.2.35270.64324
 
 Keçeci, M. (2025). KHA-256: A Next-Generation Cryptographic Hash Function Based on Keçeci Numbers and Mathematical Constants. Open Science Articles (OSAs), Zenodo. https://doi.org/10.5281/zenodo.18156885
 
